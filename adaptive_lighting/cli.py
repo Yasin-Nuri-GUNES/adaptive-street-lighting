@@ -11,6 +11,7 @@ from typing import Sequence
 
 from .config import ControlConfig, EnergyConfig, RoadConfig, SystemConfig
 from .detection import ObjectKind
+from .live import LiveSession
 from .report import collect, write_csv, write_html
 from .scenarios import build_scenarios
 from .sensors import (
@@ -20,6 +21,7 @@ from .sensors import (
     ReplaySensor,
     load_frames,
 )
+from .server import serve
 from .simulation import Simulation, Snapshot
 
 KIND_NAMES = {ObjectKind.PEDESTRIAN: "yaya", ObjectKind.VEHICLE: "araç"}
@@ -31,7 +33,7 @@ def main(arguments: Sequence[str] | None = None) -> int:
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8")
     parser = _build_parser()
-    options = parser.parse_args(arguments)
+    options = parser.parse_args(arguments or sys.argv[1:] or ["live"])
     if options.length < options.spacing:
         parser.error("yol, lambalar arası mesafeden kısa olamaz")
     try:
@@ -89,6 +91,15 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     commands = parser.add_subparsers(title="komutlar", required=True)
 
+    live = commands.add_parser(
+        "live", parents=[common], help="canlı ekranı tarayıcıda açar (varsayılan komut)"
+    )
+    live.add_argument("--port", type=int, default=8000, help="varsayılan: 8000")
+    live.add_argument(
+        "--no-browser", action="store_true", help="tarayıcıyı kendiliğinden açmaz"
+    )
+    live.set_defaults(command=_live)
+
     show = commands.add_parser("list", parents=[common], help="senaryoları listeler")
     show.set_defaults(command=_list)
 
@@ -116,6 +127,11 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     report.set_defaults(command=_report)
     return parser
+
+
+def _live(options: argparse.Namespace) -> int:
+    serve(LiveSession(options.config), options.port, not options.no_browser)
+    return 0
 
 
 def _list(options: argparse.Namespace) -> int:

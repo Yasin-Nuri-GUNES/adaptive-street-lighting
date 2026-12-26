@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adaptif yol aydınlatması</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <h1>Adaptif yol aydınlatması</h1>
+  <p id="status" role="status" data-kind="idle">Bağlanıyor…</p>
+  <p id="clock"></p>
+</header>
+
+<main>
+  <figure>
+    <div class="scroll">
+      <canvas id="scene" role="img" aria-label="Yolun, lambaların ve yoldakilerin canlı görünümü"></canvas>
+    </div>
+    <figcaption>Lambanın üstündeki sayı parlaklığıdır. Etiketler sensörün gördüklerini gösterir.</figcaption>
+  </figure>
+
+  <div class="panels">
+    <section aria-labelledby="controls-title">
+      <h2 id="controls-title">Kontroller</h2>
+
+      <div class="field">
+        <label for="scenario">Senaryo</label>
+        <select id="scenario"></select>
+        <p id="scenario-text" class="muted"></p>
+      </div>
+
+      <div class="row">
+        <button id="pause" class="primary">Duraklat</button>
+        <button id="restart">Baştan başlat</button>
+        <div id="speeds" class="segmented" role="group" aria-label="Hız"></div>
+      </div>
+
+      <div class="field">
+        <h3>Yola gönder</h3>
+        <div class="row" id="senders">
+          <button data-kind="pedestrian" data-direction="-1" aria-label="Sola yürüyen yaya gönder">← Yaya</button>
+          <button data-kind="pedestrian" data-direction="1" aria-label="Sağa yürüyen yaya gönder">Yaya →</button>
+          <button data-kind="vehicle" data-direction="-1" aria-label="Sola giden araç gönder">← Araç</button>
+          <button data-kind="vehicle" data-direction="1" aria-label="Sağa giden araç gönder">Araç →</button>
+          <label class="inline">Araç hızı
+            <select id="vehicle-speed">
+              <option value="30">30 km/sa</option>
+              <option value="50" selected>50 km/sa</option>
+              <option value="70">70 km/sa</option>
+              <option value="90">90 km/sa</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="field">
+        <h3>Sensör</h3>
+        <label class="inline"><input type="checkbox" id="noise"> Ölçüm hatası ekle</label>
+        <label class="inline"><input type="checkbox" id="cut"> Sensörün bağlantısını kes</label>
+      </div>
+
+      <div class="field">
+        <label for="base-level">Yol boşken parlaklık: <output id="base-level-text"></output></label>
+        <input type="range" id="base-level" min="0" max="50" step="5">
+      </div>
+    </section>
+
+    <section aria-labelledby="energy-title">
+      <h2 id="energy-title">Enerji</h2>
+      <div class="headline">
+        <div><span id="saving" class="hero"></span>tasarruf</div>
+        <dl>
+          <div><dt>Sabit aydınlatma</dt><dd id="fixed"></dd></div>
+          <div><dt>Adaptif aydınlatma</dt><dd id="adaptive"></dd></div>
+          <div><dt>Tam aydınlık geçiş</dt><dd id="passes"></dd></div>
+        </dl>
+      </div>
+      <h3>Adaptif sistemin anlık gücü (W)</h3>
+      <div id="chart" tabindex="0" role="img" aria-label="Son iki dakikanın güç grafiği"></div>
+      <div id="tip" hidden></div>
+    </section>
+  </div>
+</main>
+</body>
+</html>
