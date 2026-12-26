@@ -68,7 +68,7 @@ def build_scenarios(road: RoadConfig) -> dict[str, Scenario]:
         scenario(
             "hizli-arac",
             "Hızlı araç",
-            "70 km/s ile giden bir araç; lambalar o gelmeden yanmalı.",
+            "70 km/sa hızla giden bir araç; lambalar o gelmeden yanmalı.",
             vehicle(1, 2, Leg(70 * KMH)),
         ),
         scenario(
