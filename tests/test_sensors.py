@@ -95,6 +95,13 @@ class RecordingTest(unittest.TestCase):
         self.assertEqual(replay.read(1.5), SensorFrame(1))
         self.assertIsNone(replay.read(1.6))
 
+    def test_a_recording_may_use_any_clock(self):
+        start = 1_790_000_000.0
+        replay = ReplaySensor([SensorFrame(start), SensorFrame(start + 2)])
+        self.assertEqual(replay.duration_s, 2)
+        self.assertEqual(replay.read(0.05), SensorFrame(start))
+        self.assertEqual(replay.read(2), SensorFrame(start + 2))
+
     def test_errors_name_the_wrong_line(self):
         good = '{"timestamp_s": 1, "detections": []}\n'
         for text in (good + "not json", good + good, good + '{"timestamp_s": 2}'):

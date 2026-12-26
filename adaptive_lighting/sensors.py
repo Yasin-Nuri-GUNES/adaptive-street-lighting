@@ -79,21 +79,25 @@ class FakeSensor:
 
 
 class ReplaySensor:
-    """Plays back recorded frames, e.g. the output of the camera team's model."""
+    """Plays back recorded frames, e.g. the output of the camera team's model.
+
+    Playback starts with the first frame, so the recording may use any clock.
+    """
 
     def __init__(self, frames: Iterable[SensorFrame]) -> None:
         self._frames = tuple(frames)
+        self._start_s = self._frames[0].timestamp_s if self._frames else 0.0
         self._next = 0
 
     @property
     def duration_s(self) -> float:
-        return self._frames[-1].timestamp_s if self._frames else 0.0
+        return self._frames[-1].timestamp_s - self._start_s if self._frames else 0.0
 
     def read(self, now_s: float) -> SensorFrame | None:
         newest = None
         while (
             self._next < len(self._frames)
-            and self._frames[self._next].timestamp_s <= now_s + 1e-9
+            and self._frames[self._next].timestamp_s - self._start_s <= now_s + 1e-6
         ):
             newest = self._frames[self._next]
             self._next += 1
