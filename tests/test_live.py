@@ -2,6 +2,7 @@ import json
 import unittest
 
 from adaptive_lighting.config import SystemConfig
+from adaptive_lighting.detection import Detection, ObjectKind, SensorFrame
 from adaptive_lighting.live import MAX_OBJECTS, LiveSession
 
 
@@ -90,6 +91,55 @@ class LiveSessionTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             for _ in range(MAX_OBJECTS + 1):
                 self.send("add", kind="pedestrian", direction=1)
+
+
+class ReplayTest(unittest.TestCase):
+    def setUp(self):
+        # Ten seconds of a car at 20 m/s, stamped with the time of day.
+        frames = [
+            SensorFrame(
+                1000 + step / 10,
+                (Detection("car-a", ObjectKind.VEHICLE, step * 2.0, 1, 20.0),),
+            )
+            for step in range(101)
+        ]
+        self.session = LiveSession(SystemConfig(), frames, "test.jsonl")
+        self.session.command({"type": "speed", "value": 1})
+
+    def run_for(self, seconds):
+        for _ in range(round(seconds / 0.05)):
+            self.session.tick(0.05)
+        return self.session.state()
+
+    def test_shows_the_recorded_objects(self):
+        state = self.run_for(5)
+        self.assertTrue(state["replaying"])
+        (car,) = state["objects"]
+        self.assertEqual(car["id"], "car-a")
+        self.assertAlmostEqual(car["position_m"], 100, delta=3)
+        self.assertEqual(state["duties"][5], 255)
+
+    def test_stops_with_the_last_frame_instead_of_a_false_alarm(self):
+        state = self.run_for(15)
+        self.assertTrue(state["finished"])
+        self.assertFalse(state["failsafe"])
+        self.assertAlmostEqual(state["time_s"], 10, delta=0.1)
+
+    def test_the_connection_can_be_cut(self):
+        self.session.command({"type": "sensor", "value": False})
+        self.assertTrue(self.run_for(3)["failsafe"])
+
+    def test_a_recording_cannot_be_changed(self):
+        for data in (
+            {"type": "add", "kind": "pedestrian", "direction": 1},
+            {"type": "noise", "value": True},
+        ):
+            with self.subTest(data=data), self.assertRaises(ValueError):
+                self.session.command(data)
+
+    def test_scenarios_stay_available(self):
+        self.session.command({"type": "scenario", "value": "tek-yaya"})
+        self.assertFalse(self.run_for(1)["replaying"])
 
 
 if __name__ == "__main__":

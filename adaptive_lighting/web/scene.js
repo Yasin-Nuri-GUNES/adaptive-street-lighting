@@ -125,6 +125,13 @@ export function createScene(canvas, setup) {
   return { draw };
 }
 
+// Ids may be numbers or text; either way an object keeps its color.
+function pick(colors, id) {
+  let sum = 0;
+  for (const letter of String(id)) sum = (sum * 31 + letter.codePointAt(0)) % 9973;
+  return colors[sum % colors.length];
+}
+
 function heading(item) {
   return item.velocity_mps < 0 ? -1 : 1;
 }
@@ -211,7 +218,7 @@ function drawPerson(target, x, person) {
   target.lineTo(0, -13);
   target.lineTo(stride, 0);
   target.stroke();
-  target.strokeStyle = JACKETS[person.id % JACKETS.length];
+  target.strokeStyle = pick(JACKETS, person.id);
   target.lineWidth = 8;
   target.beginPath();
   target.moveTo(0, -15);
@@ -233,7 +240,7 @@ function drawCar(target, x, car) {
   target.save();
   target.translate(x, LANES[heading(car)]);
   target.scale(heading(car), 1);
-  target.fillStyle = PAINTS[car.id % PAINTS.length];
+  target.fillStyle = pick(PAINTS, car.id);
   target.beginPath();
   target.moveTo(-17, -13);
   target.lineTo(-10, -23);

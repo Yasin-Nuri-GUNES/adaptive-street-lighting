@@ -98,6 +98,10 @@ def _build_parser() -> argparse.ArgumentParser:
     live.add_argument(
         "--no-browser", action="store_true", help="tarayıcıyı kendiliğinden açmaz"
     )
+    live.add_argument(
+        "--replay", type=Path, metavar="DOSYA",
+        help="kayıtlı sensör verisini canlı ekranda oynatır",
+    )
     live.set_defaults(command=_live)
 
     show = commands.add_parser("list", parents=[common], help="senaryoları listeler")
@@ -130,7 +134,12 @@ def _build_parser() -> argparse.ArgumentParser:
 
 
 def _live(options: argparse.Namespace) -> int:
-    serve(LiveSession(options.config), options.port, not options.no_browser)
+    if options.replay:
+        frames = load_frames(options.replay)
+        session = LiveSession(options.config, frames, options.replay.name)
+    else:
+        session = LiveSession(options.config)
+    serve(session, options.port, not options.no_browser)
     return 0
 
 

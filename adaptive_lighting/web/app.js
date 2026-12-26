@@ -115,8 +115,11 @@ function showState(state) {
   for (const button of $("speeds").children) {
     button.setAttribute("aria-pressed", String(Number(button.dataset.speed) === state.speed));
   }
-  for (const button of $("senders").querySelectorAll("button")) button.disabled = state.paused;
-  $("noise").checked = state.noise;
+  for (const button of $("senders").querySelectorAll("button")) {
+    button.disabled = state.paused || state.replaying;
+  }
+  $("noise").checked = state.noise && !state.replaying;
+  $("noise").disabled = state.replaying;
   $("cut").checked = !state.sensor_connected;
   if (document.activeElement !== $("base-level")) {
     $("base-level").value = Math.round(state.base_level * 100);
@@ -126,7 +129,9 @@ function showState(state) {
   setText($("saving"), `%${number(state.saving_percent)}`);
   setText($("fixed"), `${number(state.fixed_wh, 1)} Wh`);
   setText($("adaptive"), `${number(state.adaptive_wh, 1)} Wh`);
-  setText($("passes"), state.passes ? `${state.lit_passes} / ${state.passes}` : "Henüz yok");
+  // Without the simulated truth nobody knows who really passed below a lamp.
+  const noPasses = state.replaying ? "Kayıtta ölçülemez" : "Henüz yok";
+  setText($("passes"), state.passes ? `${state.lit_passes} / ${state.passes}` : noPasses);
 }
 
 for (const { name, title } of setup.scenarios) $("scenario").add(new Option(title, name));

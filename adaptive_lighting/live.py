@@ -5,18 +5,19 @@ from __future__ import annotations
 import math
 import threading
 from dataclasses import replace
-from typing import Any, Mapping
+from typing import Any, Mapping, Sequence
 
 from .config import SystemConfig
-from .detection import ObjectKind
+from .detection import ObjectKind, SensorFrame
 from .scenarios import Scenario, build_scenarios
-from .sensors import NO_NOISE, REALISTIC_NOISE, FakeSensor
+from .sensors import NO_NOISE, REALISTIC_NOISE, FakeSensor, ReplaySensor
 from .simulation import STEP_S, Simulation, Snapshot
 
 SPEEDS = (1, 2, 5, 10)
 MAX_OBJECTS = 30
 _WALK_MPS = 1.4
 _TAIL_S = 8.0  # Keeps running until the lamps have dimmed after the last object.
+_RECORDING = "kayit"
 _MAX_TICK_S = 0.25  # A longer pause (e.g. a sleeping laptop) is not caught up.
 
 FREE_MODE = Scenario(
@@ -27,11 +28,26 @@ FREE_MODE = Scenario(
 class LiveSession:
     """Thread-safe: the clock thread calls :meth:`tick`, requests call the rest."""
 
-    def __init__(self, config: SystemConfig) -> None:
+    def __init__(
+        self,
+        config: SystemConfig,
+        recording: Sequence[SensorFrame] = (),
+        recording_name: str = "",
+    ) -> None:
+        """With a recording, the view starts with it; the scenarios stay available."""
         self._lock = threading.Lock()
         self._config = config
+        self._recording = recording
         self._scenarios = {FREE_MODE.name: FREE_MODE, **build_scenarios(config.road)}
         self._scenario = self._scenarios["yaya-ve-arac"]
+        if recording:
+            self._scenario = Scenario(
+                _RECORDING,
+                f"Kayıt: {recording_name}",
+                "Dosyadan okunan sensör verisi. Yoldakiler sensörün gördüğü yerde çizilir.",
+                ReplaySensor(recording).duration_s,
+            )
+            self._scenarios = {_RECORDING: self._scenario, **self._scenarios}
         self._base_level = config.control.base_level
         self._noise = False
         self._speed = 2
@@ -40,15 +56,23 @@ class LiveSession:
 
     def _restart(self) -> None:
         control = replace(self._config.control, base_level=self._base_level)
-        self._simulation = Simulation.from_scenario(
-            self._scenario, replace(self._config, control=control), noise=self._noise_model()
-        )
-        self._sensor: FakeSensor = self._simulation.sensor
+        config = replace(self._config, control=control)
+        if self._replaying:
+            self._simulation = Simulation(config, ReplaySensor(self._recording))
+        else:
+            self._simulation = Simulation.from_scenario(
+                self._scenario, config, noise=self._noise_model()
+            )
+        self._sensor: FakeSensor | ReplaySensor = self._simulation.sensor
         self._paused = False
         self._pending_s = 0.0
-        self._last_busy_s = 0.0
+        self._last_busy_s = -_TAIL_S
         self._run_id += 1
         self._snapshot: Snapshot = self._simulation.step()
+
+    @property
+    def _replaying(self) -> bool:
+        return self._scenario.name == _RECORDING
 
     def _noise_model(self):
         return REALISTIC_NOISE if self._noise else NO_NOISE
@@ -92,9 +116,14 @@ class LiveSession:
             snapshot, simulation = self._snapshot, self._simulation
             energy, passes = simulation.energy, simulation.passes
             duration = self._scenario.duration_s
+            objects = snapshot.objects
+            if self._replaying:  # A recording holds no truth, only what the sensor saw.
+                road = self._config.road
+                objects = [item for item in snapshot.tracks if road.contains(item.position_m)]
             return {
                 "run_id": self._run_id,
                 "scenario": self._scenario.name,
+                "replaying": self._replaying,
                 "time_s": round(snapshot.time_s, 2),
                 "duration_s": round(duration, 1) if math.isfinite(duration) else None,
                 "speed": self._speed,
@@ -103,10 +132,9 @@ class LiveSession:
                 "noise": self._noise,
                 "base_level": self._base_level,
                 "sensor_connected": self._sensor.connected,
-                "sensor_working": self._sensor.working_at(snapshot.time_s),
                 "failsafe": snapshot.failsafe,
                 "duties": snapshot.duties,
-                "objects": [_moving(item) for item in snapshot.objects],
+                "objects": [_moving(item) for item in objects],
                 "tracks": [_moving(item) for item in snapshot.tracks],
                 "adaptive_power_w": round(energy.adaptive_power_w, 1),
                 "adaptive_wh": round(energy.adaptive_wh, 3),
@@ -152,6 +180,8 @@ class LiveSession:
         self._speed = data["value"]
 
     def _add(self, data: Mapping[str, Any]) -> None:
+        if self._replaying:
+            raise ValueError("a recording cannot be changed")
         kind = ObjectKind(data.get("kind"))
         direction = data.get("direction")
         if direction not in (-1, 1):
@@ -165,6 +195,8 @@ class LiveSession:
         self._last_busy_s = self._simulation.time_s
 
     def _set_noise(self, data: Mapping[str, Any]) -> None:
+        if self._replaying:
+            raise ValueError("a recording cannot be changed")
         self._noise = _flag(data)
         self._sensor.noise = self._noise_model()
 

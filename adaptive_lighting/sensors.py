@@ -88,6 +88,7 @@ class ReplaySensor:
         self._frames = tuple(frames)
         self._start_s = self._frames[0].timestamp_s if self._frames else 0.0
         self._next = 0
+        self.connected = True
 
     @property
     def duration_s(self) -> float:
@@ -101,7 +102,7 @@ class ReplaySensor:
         ):
             newest = self._frames[self._next]
             self._next += 1
-        return newest
+        return newest if self.connected else None
 
 
 class RecordingSensor:

@@ -67,6 +67,7 @@ button.primary:hover { background: #ffdb93; }
 .segmented { display: flex; margin-left: auto; background: var(--control); border-radius: 8px; }
 .segmented button { min-width: 44px; padding: 0 10px; }
 .inline { display: flex; align-items: center; gap: 8px; min-height: 34px; }
+.inline:has(:disabled) { opacity: .45; }
 #senders .inline { margin-left: auto; color: var(--muted); }
 input[type="checkbox"] { width: 18px; height: 18px; margin: 0; accent-color: var(--lamp); }
 input[type="range"] { width: 100%; accent-color: var(--lamp); }
