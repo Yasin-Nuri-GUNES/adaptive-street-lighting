@@ -21,7 +21,7 @@ class LightingController:
 
     def __init__(self, road: RoadConfig, config: ControlConfig) -> None:
         self._road = road
-        self._config = config
+        self.config = config  # May be replaced while running, e.g. the base level.
         self._tracker = Tracker(config)
         self._last_timestamp_s: float | None = None
         self._last_frame_at_s: float | None = None
@@ -40,7 +40,7 @@ class LightingController:
             frame = None
 
         tracks = tuple(self._tracker.update(now_s, frame))
-        failsafe = now_s - self._last_frame_at_s > self._config.failsafe_after_s
+        failsafe = now_s - self._last_frame_at_s > self.config.failsafe_after_s
         if failsafe:
             levels = (1.0,) * self._road.lamp_count
         else:
@@ -48,7 +48,7 @@ class LightingController:
         return Decision(levels, tracks, failsafe)
 
     def _levels_for(self, tracks: tuple[Track, ...]) -> tuple[float, ...]:
-        levels = [self._config.base_level] * self._road.lamp_count
+        levels = [self.config.base_level] * self._road.lamp_count
         for track in tracks:
             if not self._road.contains(track.position_m):
                 continue
@@ -60,7 +60,7 @@ class LightingController:
 
     def _demand(self, track: Track) -> list[tuple[int, float]]:
         nearest = self._road.nearest_lamp(track.position_m)
-        if abs(track.velocity_mps) < self._config.standing_speed_mps:
+        if abs(track.velocity_mps) < self.config.standing_speed_mps:
             directions, last_full = (1, -1), nearest
         else:
             direction = 1 if track.velocity_mps > 0 else -1
@@ -72,13 +72,13 @@ class LightingController:
         low, high = sorted((nearest, last_full))
         demand = [(lamp, 1.0) for lamp in range(low, high + 1)]
         for direction in directions:
-            for offset, level in enumerate(self._config.ahead_levels, start=1):
+            for offset, level in enumerate(self.config.ahead_levels, start=1):
                 demand.append((last_full + direction * offset, level))
         return demand
 
     def _last_lamp_in_reach(self, track: Track, nearest: int, direction: int) -> int:
         """The farthest lamp the vehicle arrives at within the look-ahead time."""
-        reach = abs(track.velocity_mps) * self._config.vehicle_lookahead_s
+        reach = abs(track.velocity_mps) * self.config.vehicle_lookahead_s
         lamp = nearest
         while 0 <= lamp + direction < self._road.lamp_count:
             position = self._road.lamp_positions_m[lamp + direction]

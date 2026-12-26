@@ -72,7 +72,7 @@ class Simulation:
         self.energy = EnergyMeter(lamp_count, config.energy)
         self.passes = PassCounter(config.road)
         self.time_s = 0.0
-        self._controller = LightingController(config.road, config.control)
+        self.controller = LightingController(config.road, config.control)
         self._dimmer = Dimmer(lamp_count, config.control)
 
     @classmethod
@@ -98,7 +98,7 @@ class Simulation:
     def step(self, elapsed_s: float = STEP_S) -> Snapshot:
         self.time_s += elapsed_s
         objects = self.world.advance(self.time_s)
-        decision = self._controller.update(self.time_s, self.sensor.read(self.time_s))
+        decision = self.controller.update(self.time_s, self.sensor.read(self.time_s))
         levels = self._dimmer.step(decision.levels, elapsed_s)
         duties = tuple(level_to_duty(level) for level in levels)
         self.lamps.write(duties)

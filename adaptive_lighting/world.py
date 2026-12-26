@@ -75,6 +75,11 @@ class World:
         """Nobody is on the road and nobody is on the way."""
         return not self._waiting and not self._present
 
+    @property
+    def count(self) -> int:
+        """Objects on the road, including those added since the last step."""
+        return len(self._present)
+
     def add(self, kind: ObjectKind, now_s: float, velocity_mps: float) -> None:
         """Send one more object onto the road, from the end its velocity points away from."""
         start = 0.0 if velocity_mps > 0 else self._road.length_m
