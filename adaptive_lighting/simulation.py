@@ -109,5 +109,6 @@ class Simulation:
         )
 
     def run(self, until_s: float, step_s: float = STEP_S) -> Iterator[Snapshot]:
-        while self.time_s < until_s - 1e-9:
+        # Half a step of tolerance absorbs the rounding error of many small steps.
+        while self.time_s < until_s - step_s / 2:
             yield self.step(step_s)

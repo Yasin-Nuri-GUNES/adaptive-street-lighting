@@ -11,6 +11,7 @@ from typing import Sequence
 
 from .config import ControlConfig, EnergyConfig, RoadConfig, SystemConfig
 from .detection import ObjectKind
+from .report import collect, write_csv, write_html
 from .scenarios import build_scenarios
 from .sensors import (
     NO_NOISE,
@@ -105,6 +106,15 @@ def _build_parser() -> argparse.ArgumentParser:
         help="senaryo yerine kayıtlı sensör verisini oynatır",
     )
     run.set_defaults(command=_run)
+
+    report = commands.add_parser(
+        "report", parents=[common], help="enerji karşılaştırma raporu oluşturur"
+    )
+    report.add_argument(
+        "--output", type=Path, default=Path("reports"), metavar="KLASÖR",
+        help="raporun yazılacağı klasör (varsayılan: reports)",
+    )
+    report.set_defaults(command=_report)
     return parser
 
 
@@ -152,6 +162,19 @@ def _run(options: argparse.Namespace) -> int:
     print(_summary(simulation))
     if options.record:
         print(f"Sensör verisi kaydedildi: {options.record}")
+    return 0
+
+
+def _report(options: argparse.Namespace) -> int:
+    print("Senaryolar ve 12 saatlik gece hesaplanıyor, yarım dakika kadar sürer.")
+    report = collect(options.config, progress=lambda text: print(f"  {text}", flush=True))
+    options.output.mkdir(parents=True, exist_ok=True)
+    page = options.output / "enerji-raporu.html"
+    table = options.output / "enerji-raporu.csv"
+    write_html(report, page)
+    write_csv(report, table)
+    print(f"\nGece boyunca tasarruf: {report.night.saving_percent:.1f} %")
+    print(f"Rapor: {page.resolve()}\nTablo: {table.resolve()}")
     return 0
 
 
