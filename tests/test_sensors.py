@@ -109,6 +109,10 @@ class RecordingTest(unittest.TestCase):
                 with self.assertRaisesRegex(ContractError, "line 2"):
                     load_frames(self.write(text))
 
+    def test_the_example_recording_follows_the_contract(self):
+        examples = Path(__file__).parents[1] / "examples"
+        self.assertTrue(load_frames(examples / "sensor-sample.jsonl"))
+
     def test_rejects_an_empty_recording(self):
         with self.assertRaises(ContractError):
             load_frames(self.write("\n"))

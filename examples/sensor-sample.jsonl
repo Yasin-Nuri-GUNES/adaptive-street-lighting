@@ -1,0 +1,255 @@
+{"timestamp_s": 0.05, "detections": []}
+{"timestamp_s": 0.15, "detections": []}
+{"timestamp_s": 0.25, "detections": []}
+{"timestamp_s": 0.35, "detections": []}
+{"timestamp_s": 0.45, "detections": []}
+{"timestamp_s": 0.55, "detections": []}
+{"timestamp_s": 0.65, "detections": []}
+{"timestamp_s": 0.75, "detections": []}
+{"timestamp_s": 0.85, "detections": []}
+{"timestamp_s": 0.95, "detections": []}
+{"timestamp_s": 1.05, "detections": []}
+{"timestamp_s": 1.15, "detections": []}
+{"timestamp_s": 1.25, "detections": []}
+{"timestamp_s": 1.35, "detections": []}
+{"timestamp_s": 1.45, "detections": []}
+{"timestamp_s": 1.55, "detections": []}
+{"timestamp_s": 1.65, "detections": []}
+{"timestamp_s": 1.75, "detections": []}
+{"timestamp_s": 1.85, "detections": []}
+{"timestamp_s": 1.95, "detections": []}
+{"timestamp_s": 2.05, "detections": [{"id": 1, "kind": "vehicle", "position_m": -0.14, "direction": 1, "speed_mps": 21.343}]}
+{"timestamp_s": 2.15, "detections": [{"id": 1, "kind": "vehicle", "position_m": 2.942, "direction": 1, "speed_mps": 17.321}]}
+{"timestamp_s": 2.25, "detections": [{"id": 1, "kind": "vehicle", "position_m": 4.516, "direction": 1, "speed_mps": 19.652}]}
+{"timestamp_s": 2.35, "detections": []}
+{"timestamp_s": 2.45, "detections": [{"id": 1, "kind": "vehicle", "position_m": 9.306, "direction": 1, "speed_mps": 16.438}]}
+{"timestamp_s": 2.55, "detections": []}
+{"timestamp_s": 2.65, "detections": [{"id": 1, "kind": "vehicle", "position_m": 12.071, "direction": 1, "speed_mps": 19.195}]}
+{"timestamp_s": 2.75, "detections": [{"id": 1, "kind": "vehicle", "position_m": 14.468, "direction": 1, "speed_mps": 19.839}]}
+{"timestamp_s": 2.85, "detections": []}
+{"timestamp_s": 2.95, "detections": [{"id": 1, "kind": "vehicle", "position_m": 18.18, "direction": 1, "speed_mps": 21.212}]}
+{"timestamp_s": 3.05, "detections": [{"id": 1, "kind": "vehicle", "position_m": 20.508, "direction": 1, "speed_mps": 19.028}]}
+{"timestamp_s": 3.15, "detections": [{"id": 1, "kind": "vehicle", "position_m": 22.717, "direction": 1, "speed_mps": 17.34}]}
+{"timestamp_s": 3.25, "detections": [{"id": 1, "kind": "vehicle", "position_m": 24.864, "direction": 1, "speed_mps": 19.608}]}
+{"timestamp_s": 3.35, "detections": [{"id": 1, "kind": "vehicle", "position_m": 26.412, "direction": 1, "speed_mps": 19.344}]}
+{"timestamp_s": 3.45, "detections": [{"id": 1, "kind": "vehicle", "position_m": 27.796, "direction": 1, "speed_mps": 16.83}]}
+{"timestamp_s": 3.55, "detections": [{"id": 1, "kind": "vehicle", "position_m": 30.065, "direction": 1, "speed_mps": 23.296}]}
+{"timestamp_s": 3.65, "detections": [{"id": 1, "kind": "vehicle", "position_m": 33.194, "direction": 1, "speed_mps": 17.901}]}
+{"timestamp_s": 3.75, "detections": [{"id": 1, "kind": "vehicle", "position_m": 33.702, "direction": 1, "speed_mps": 21.321}]}
+{"timestamp_s": 3.85, "detections": [{"id": 1, "kind": "vehicle", "position_m": 35.376, "direction": 1, "speed_mps": 18.651}]}
+{"timestamp_s": 3.95, "detections": [{"id": 1, "kind": "vehicle", "position_m": 36.875, "direction": 1, "speed_mps": 22.227}]}
+{"timestamp_s": 4.05, "detections": [{"id": 1, "kind": "vehicle", "position_m": 39.749, "direction": 1, "speed_mps": 19.008}]}
+{"timestamp_s": 4.15, "detections": [{"id": 1, "kind": "vehicle", "position_m": 41.014, "direction": 1, "speed_mps": 20.035}]}
+{"timestamp_s": 4.25, "detections": [{"id": 1, "kind": "vehicle", "position_m": 43.374, "direction": 1, "speed_mps": 16.556}]}
+{"timestamp_s": 4.35, "detections": [{"id": 1, "kind": "vehicle", "position_m": 46.304, "direction": 1, "speed_mps": 17.969}]}
+{"timestamp_s": 4.45, "detections": [{"id": 1, "kind": "vehicle", "position_m": 46.684, "direction": 1, "speed_mps": 19.864}]}
+{"timestamp_s": 4.55, "detections": [{"id": 1, "kind": "vehicle", "position_m": 49.596, "direction": 1, "speed_mps": 18.969}]}
+{"timestamp_s": 4.65, "detections": []}
+{"timestamp_s": 4.75, "detections": [{"id": 1, "kind": "vehicle", "position_m": 53.359, "direction": 1, "speed_mps": 22.038}]}
+{"timestamp_s": 4.85, "detections": [{"id": 1, "kind": "vehicle", "position_m": 56.246, "direction": 1, "speed_mps": 20.547}]}
+{"timestamp_s": 4.95, "detections": [{"id": 1, "kind": "vehicle", "position_m": 56.373, "direction": 1, "speed_mps": 19.756}]}
+{"timestamp_s": 5.05, "detections": [{"id": 1, "kind": "vehicle", "position_m": 60.26, "direction": 1, "speed_mps": 19.705}]}
+{"timestamp_s": 5.15, "detections": [{"id": 1, "kind": "vehicle", "position_m": 60.834, "direction": 1, "speed_mps": 17.541}]}
+{"timestamp_s": 5.25, "detections": [{"id": 1, "kind": "vehicle", "position_m": 62.598, "direction": 1, "speed_mps": 14.785}]}
+{"timestamp_s": 5.35, "detections": []}
+{"timestamp_s": 5.45, "detections": [{"id": 1, "kind": "vehicle", "position_m": 65.576, "direction": 1, "speed_mps": 21.182}]}
+{"timestamp_s": 5.55, "detections": [{"id": 1, "kind": "vehicle", "position_m": 68.126, "direction": 1, "speed_mps": 20.298}]}
+{"timestamp_s": 5.65, "detections": [{"id": 1, "kind": "vehicle", "position_m": 71.094, "direction": 1, "speed_mps": 18.854}]}
+{"timestamp_s": 5.75, "detections": [{"id": 1, "kind": "vehicle", "position_m": 72.689, "direction": 1, "speed_mps": 18.27}]}
+{"timestamp_s": 5.85, "detections": [{"id": 1, "kind": "vehicle", "position_m": 74.932, "direction": 1, "speed_mps": 17.626}]}
+{"timestamp_s": 5.95, "detections": [{"id": 1, "kind": "vehicle", "position_m": 76.538, "direction": 1, "speed_mps": 16.806}]}
+{"timestamp_s": 6.05, "detections": [{"id": 1, "kind": "vehicle", "position_m": 78.8, "direction": 1, "speed_mps": 18.997}]}
+{"timestamp_s": 6.15, "detections": [{"id": 1, "kind": "vehicle", "position_m": 81.646, "direction": 1, "speed_mps": 20.582}]}
+{"timestamp_s": 6.25, "detections": [{"id": 1, "kind": "vehicle", "position_m": 81.276, "direction": 1, "speed_mps": 20.485}]}
+{"timestamp_s": 6.35, "detections": [{"id": 1, "kind": "vehicle", "position_m": 86.119, "direction": 1, "speed_mps": 19.32}]}
+{"timestamp_s": 6.45, "detections": [{"id": 1, "kind": "vehicle", "position_m": 86.601, "direction": 1, "speed_mps": 19.754}]}
+{"timestamp_s": 6.55, "detections": []}
+{"timestamp_s": 6.65, "detections": [{"id": 1, "kind": "vehicle", "position_m": 90.802, "direction": 1, "speed_mps": 19.447}]}
+{"timestamp_s": 6.75, "detections": [{"id": 1, "kind": "vehicle", "position_m": 92.613, "direction": 1, "speed_mps": 19.032}]}
+{"timestamp_s": 6.85, "detections": [{"id": 1, "kind": "vehicle", "position_m": 94.222, "direction": 1, "speed_mps": 18.282}]}
+{"timestamp_s": 6.95, "detections": [{"id": 1, "kind": "vehicle", "position_m": 95.394, "direction": 1, "speed_mps": 18.933}]}
+{"timestamp_s": 7.05, "detections": [{"id": 1, "kind": "vehicle", "position_m": 98.223, "direction": 1, "speed_mps": 19.025}]}
+{"timestamp_s": 7.15, "detections": [{"id": 1, "kind": "vehicle", "position_m": 100.385, "direction": 1, "speed_mps": 18.341}]}
+{"timestamp_s": 7.25, "detections": [{"id": 1, "kind": "vehicle", "position_m": 101.521, "direction": 1, "speed_mps": 21.322}]}
+{"timestamp_s": 7.35, "detections": [{"id": 1, "kind": "vehicle", "position_m": 103.119, "direction": 1, "speed_mps": 16.622}]}
+{"timestamp_s": 7.45, "detections": []}
+{"timestamp_s": 7.55, "detections": []}
+{"timestamp_s": 7.65, "detections": [{"id": 1, "kind": "vehicle", "position_m": 109.397, "direction": 1, "speed_mps": 19.221}]}
+{"timestamp_s": 7.75, "detections": [{"id": 1, "kind": "vehicle", "position_m": 110.902, "direction": 1, "speed_mps": 18.381}]}
+{"timestamp_s": 7.85, "detections": [{"id": 1, "kind": "vehicle", "position_m": 113.532, "direction": 1, "speed_mps": 22.88}]}
+{"timestamp_s": 7.95, "detections": [{"id": 1, "kind": "vehicle", "position_m": 116.835, "direction": 1, "speed_mps": 19.916}]}
+{"timestamp_s": 8.05, "detections": [{"id": 1, "kind": "vehicle", "position_m": 117.316, "direction": 1, "speed_mps": 17.923}]}
+{"timestamp_s": 8.15, "detections": [{"id": 1, "kind": "vehicle", "position_m": 119.827, "direction": 1, "speed_mps": 20.972}]}
+{"timestamp_s": 8.25, "detections": [{"id": 1, "kind": "vehicle", "position_m": 121.046, "direction": 1, "speed_mps": 20.624}]}
+{"timestamp_s": 8.35, "detections": [{"id": 1, "kind": "vehicle", "position_m": 125.231, "direction": 1, "speed_mps": 17.74}]}
+{"timestamp_s": 8.45, "detections": [{"id": 1, "kind": "vehicle", "position_m": 125.723, "direction": 1, "speed_mps": 18.162}]}
+{"timestamp_s": 8.55, "detections": []}
+{"timestamp_s": 8.65, "detections": [{"id": 1, "kind": "vehicle", "position_m": 129.655, "direction": 1, "speed_mps": 22.94}]}
+{"timestamp_s": 8.75, "detections": [{"id": 1, "kind": "vehicle", "position_m": 131.04, "direction": 1, "speed_mps": 18.366}]}
+{"timestamp_s": 8.85, "detections": [{"id": 1, "kind": "vehicle", "position_m": 132.99, "direction": 1, "speed_mps": 22.438}]}
+{"timestamp_s": 8.95, "detections": [{"id": 1, "kind": "vehicle", "position_m": 135.651, "direction": 1, "speed_mps": 18.152}]}
+{"timestamp_s": 9.05, "detections": [{"id": 1, "kind": "vehicle", "position_m": 136.326, "direction": 1, "speed_mps": 18.494}]}
+{"timestamp_s": 9.15, "detections": [{"id": 1, "kind": "vehicle", "position_m": 139.75, "direction": 1, "speed_mps": 21.726}]}
+{"timestamp_s": 9.25, "detections": [{"id": 1, "kind": "vehicle", "position_m": 140.973, "direction": 1, "speed_mps": 17.719}]}
+{"timestamp_s": 9.35, "detections": [{"id": 1, "kind": "vehicle", "position_m": 142.827, "direction": 1, "speed_mps": 19.745}]}
+{"timestamp_s": 9.45, "detections": [{"id": 1, "kind": "vehicle", "position_m": 146.944, "direction": 1, "speed_mps": 16.754}]}
+{"timestamp_s": 9.55, "detections": [{"id": 1, "kind": "vehicle", "position_m": 147.275, "direction": 1, "speed_mps": 18.73}]}
+{"timestamp_s": 9.65, "detections": [{"id": 1, "kind": "vehicle", "position_m": 147.169, "direction": 1, "speed_mps": 21.806}]}
+{"timestamp_s": 9.75, "detections": [{"id": 1, "kind": "vehicle", "position_m": 149.873, "direction": 1, "speed_mps": 21.635}]}
+{"timestamp_s": 9.85, "detections": [{"id": 1, "kind": "vehicle", "position_m": 152.586, "direction": 1, "speed_mps": 20.861}]}
+{"timestamp_s": 9.95, "detections": [{"id": 1, "kind": "vehicle", "position_m": 154.831, "direction": 1, "speed_mps": 20.466}]}
+{"timestamp_s": 10.05, "detections": [{"id": 1, "kind": "vehicle", "position_m": 157.841, "direction": 1, "speed_mps": 20.201}]}
+{"timestamp_s": 10.15, "detections": [{"id": 1, "kind": "vehicle", "position_m": 157.828, "direction": 1, "speed_mps": 20.454}]}
+{"timestamp_s": 10.25, "detections": [{"id": 1, "kind": "vehicle", "position_m": 161.971, "direction": 1, "speed_mps": 18.443}]}
+{"timestamp_s": 10.35, "detections": [{"id": 1, "kind": "vehicle", "position_m": 161.888, "direction": 1, "speed_mps": 23.341}]}
+{"timestamp_s": 10.45, "detections": [{"id": 1, "kind": "vehicle", "position_m": 164.187, "direction": 1, "speed_mps": 18.579}]}
+{"timestamp_s": 10.55, "detections": []}
+{"timestamp_s": 10.65, "detections": []}
+{"timestamp_s": 10.75, "detections": [{"id": 1, "kind": "vehicle", "position_m": 168.679, "direction": 1, "speed_mps": 20.311}]}
+{"timestamp_s": 10.85, "detections": [{"id": 1, "kind": "vehicle", "position_m": 171.159, "direction": 1, "speed_mps": 16.902}]}
+{"timestamp_s": 10.95, "detections": [{"id": 1, "kind": "vehicle", "position_m": 173.783, "direction": 1, "speed_mps": 18.195}]}
+{"timestamp_s": 11.05, "detections": []}
+{"timestamp_s": 11.15, "detections": [{"id": 1, "kind": "vehicle", "position_m": 177.263, "direction": 1, "speed_mps": 21.384}]}
+{"timestamp_s": 11.25, "detections": [{"id": 1, "kind": "vehicle", "position_m": 180.03, "direction": 1, "speed_mps": 17.933}]}
+{"timestamp_s": 11.35, "detections": [{"id": 1, "kind": "vehicle", "position_m": 181.694, "direction": 1, "speed_mps": 19.589}]}
+{"timestamp_s": 11.45, "detections": [{"id": 1, "kind": "vehicle", "position_m": 183.966, "direction": 1, "speed_mps": 20.251}]}
+{"timestamp_s": 11.55, "detections": [{"id": 1, "kind": "vehicle", "position_m": 185.842, "direction": 1, "speed_mps": 20.838}]}
+{"timestamp_s": 11.65, "detections": [{"id": 1, "kind": "vehicle", "position_m": 187.828, "direction": 1, "speed_mps": 18.597}]}
+{"timestamp_s": 11.75, "detections": [{"id": 1, "kind": "vehicle", "position_m": 190.902, "direction": 1, "speed_mps": 19.617}]}
+{"timestamp_s": 11.85, "detections": [{"id": 1, "kind": "vehicle", "position_m": 191.113, "direction": 1, "speed_mps": 21.05}]}
+{"timestamp_s": 11.95, "detections": [{"id": 1, "kind": "vehicle", "position_m": 193.112, "direction": 1, "speed_mps": 20.81}]}
+{"timestamp_s": 12.05, "detections": [{"id": 1, "kind": "vehicle", "position_m": 195.47, "direction": 1, "speed_mps": 18.561}]}
+{"timestamp_s": 12.15, "detections": [{"id": 1, "kind": "vehicle", "position_m": 197.39, "direction": 1, "speed_mps": 19.718}]}
+{"timestamp_s": 12.25, "detections": [{"id": 1, "kind": "vehicle", "position_m": 200.34, "direction": 1, "speed_mps": 18.705}]}
+{"timestamp_s": 12.35, "detections": [{"id": 1, "kind": "vehicle", "position_m": 201.516, "direction": 1, "speed_mps": 19.173}]}
+{"timestamp_s": 12.45, "detections": [{"id": 1, "kind": "vehicle", "position_m": 202.795, "direction": 1, "speed_mps": 24.497}]}
+{"timestamp_s": 12.55, "detections": [{"id": 1, "kind": "vehicle", "position_m": 206.222, "direction": 1, "speed_mps": 20.03}]}
+{"timestamp_s": 12.65, "detections": [{"id": 1, "kind": "vehicle", "position_m": 206.758, "direction": 1, "speed_mps": 16.583}]}
+{"timestamp_s": 12.75, "detections": [{"id": 1, "kind": "vehicle", "position_m": 210.025, "direction": 1, "speed_mps": 19.306}]}
+{"timestamp_s": 12.85, "detections": [{"id": 1, "kind": "vehicle", "position_m": 211.302, "direction": 1, "speed_mps": 19.463}]}
+{"timestamp_s": 12.95, "detections": [{"id": 1, "kind": "vehicle", "position_m": 212.826, "direction": 1, "speed_mps": 21.552}]}
+{"timestamp_s": 13.05, "detections": [{"id": 1, "kind": "vehicle", "position_m": 213.37, "direction": 1, "speed_mps": 16.576}]}
+{"timestamp_s": 13.15, "detections": [{"id": 1, "kind": "vehicle", "position_m": 217.473, "direction": 1, "speed_mps": 18.84}]}
+{"timestamp_s": 13.25, "detections": [{"id": 1, "kind": "vehicle", "position_m": 217.363, "direction": 1, "speed_mps": 21.803}]}
+{"timestamp_s": 13.35, "detections": [{"id": 1, "kind": "vehicle", "position_m": 221.56, "direction": 1, "speed_mps": 18.212}]}
+{"timestamp_s": 13.45, "detections": [{"id": 1, "kind": "vehicle", "position_m": 222.299, "direction": 1, "speed_mps": 18.243}]}
+{"timestamp_s": 13.55, "detections": []}
+{"timestamp_s": 13.65, "detections": [{"id": 1, "kind": "vehicle", "position_m": 226.972, "direction": 1, "speed_mps": 21.656}]}
+{"timestamp_s": 13.75, "detections": []}
+{"timestamp_s": 13.85, "detections": []}
+{"timestamp_s": 13.95, "detections": [{"id": 1, "kind": "vehicle", "position_m": 233.733, "direction": 1, "speed_mps": 18.57}]}
+{"timestamp_s": 14.05, "detections": [{"id": 1, "kind": "vehicle", "position_m": 233.954, "direction": 1, "speed_mps": 20.176}]}
+{"timestamp_s": 14.15, "detections": [{"id": 1, "kind": "vehicle", "position_m": 235.942, "direction": 1, "speed_mps": 19.662}]}
+{"timestamp_s": 14.25, "detections": [{"id": 1, "kind": "vehicle", "position_m": 239.421, "direction": 1, "speed_mps": 21.005}]}
+{"timestamp_s": 14.35, "detections": [{"id": 1, "kind": "vehicle", "position_m": 239.506, "direction": 1, "speed_mps": 20.186}]}
+{"timestamp_s": 14.45, "detections": [{"id": 1, "kind": "vehicle", "position_m": 241.922, "direction": 1, "speed_mps": 15.099}]}
+{"timestamp_s": 14.55, "detections": [{"id": 1, "kind": "vehicle", "position_m": 243.754, "direction": 1, "speed_mps": 20.289}]}
+{"timestamp_s": 14.65, "detections": [{"id": 1, "kind": "vehicle", "position_m": 246.11, "direction": 1, "speed_mps": 21.106}]}
+{"timestamp_s": 14.75, "detections": [{"id": 1, "kind": "vehicle", "position_m": 246.271, "direction": 1, "speed_mps": 20.852}]}
+{"timestamp_s": 14.85, "detections": [{"id": 1, "kind": "vehicle", "position_m": 248.638, "direction": 1, "speed_mps": 19.373}]}
+{"timestamp_s": 14.95, "detections": [{"id": 1, "kind": "vehicle", "position_m": 251.998, "direction": 1, "speed_mps": 18.405}]}
+{"timestamp_s": 15.05, "detections": [{"id": 1, "kind": "vehicle", "position_m": 253.219, "direction": 1, "speed_mps": 18.712}]}
+{"timestamp_s": 15.15, "detections": []}
+{"timestamp_s": 15.25, "detections": [{"id": 1, "kind": "vehicle", "position_m": 256.696, "direction": 1, "speed_mps": 20.323}]}
+{"timestamp_s": 15.35, "detections": [{"id": 1, "kind": "vehicle", "position_m": 258.876, "direction": 1, "speed_mps": 20.714}]}
+{"timestamp_s": 15.45, "detections": [{"id": 1, "kind": "vehicle", "position_m": 262.052, "direction": 1, "speed_mps": 18.65}]}
+{"timestamp_s": 15.55, "detections": []}
+{"timestamp_s": 15.65, "detections": [{"id": 1, "kind": "vehicle", "position_m": 265.937, "direction": 1, "speed_mps": 17.255}]}
+{"timestamp_s": 15.75, "detections": []}
+{"timestamp_s": 15.85, "detections": [{"id": 1, "kind": "vehicle", "position_m": 269.621, "direction": 1, "speed_mps": 20.094}]}
+{"timestamp_s": 15.95, "detections": [{"id": 1, "kind": "vehicle", "position_m": 270.541, "direction": 1, "speed_mps": 20.376}]}
+{"timestamp_s": 16.05, "detections": [{"id": 1, "kind": "vehicle", "position_m": 272.816, "direction": 1, "speed_mps": 18.366}]}
+{"timestamp_s": 16.15, "detections": []}
+{"timestamp_s": 16.25, "detections": [{"id": 1, "kind": "vehicle", "position_m": 277.077, "direction": 1, "speed_mps": 16.631}]}
+{"timestamp_s": 16.35, "detections": [{"id": 1, "kind": "vehicle", "position_m": 277.832, "direction": 1, "speed_mps": 18.22}]}
+{"timestamp_s": 16.45, "detections": [{"id": 1, "kind": "vehicle", "position_m": 281.0, "direction": 1, "speed_mps": 17.226}]}
+{"timestamp_s": 16.55, "detections": [{"id": 1, "kind": "vehicle", "position_m": 283.454, "direction": 1, "speed_mps": 17.321}]}
+{"timestamp_s": 16.65, "detections": [{"id": 1, "kind": "vehicle", "position_m": 284.544, "direction": 1, "speed_mps": 20.801}]}
+{"timestamp_s": 16.75, "detections": [{"id": 1, "kind": "vehicle", "position_m": 286.897, "direction": 1, "speed_mps": 20.16}]}
+{"timestamp_s": 16.85, "detections": [{"id": 1, "kind": "vehicle", "position_m": 288.422, "direction": 1, "speed_mps": 20.267}]}
+{"timestamp_s": 16.95, "detections": [{"id": 1, "kind": "vehicle", "position_m": 290.231, "direction": 1, "speed_mps": 20.691}]}
+{"timestamp_s": 17.05, "detections": [{"id": 1, "kind": "vehicle", "position_m": 292.012, "direction": 1, "speed_mps": 20.537}]}
+{"timestamp_s": 17.15, "detections": [{"id": 1, "kind": "vehicle", "position_m": 293.512, "direction": 1, "speed_mps": 19.222}]}
+{"timestamp_s": 17.25, "detections": [{"id": 1, "kind": "vehicle", "position_m": 295.3, "direction": 1, "speed_mps": 23.374}]}
+{"timestamp_s": 17.35, "detections": [{"id": 1, "kind": "vehicle", "position_m": 299.016, "direction": 1, "speed_mps": 20.104}]}
+{"timestamp_s": 17.45, "detections": []}
+{"timestamp_s": 17.55, "detections": []}
+{"timestamp_s": 17.65, "detections": []}
+{"timestamp_s": 17.75, "detections": []}
+{"timestamp_s": 17.85, "detections": []}
+{"timestamp_s": 17.95, "detections": []}
+{"timestamp_s": 18.05, "detections": []}
+{"timestamp_s": 18.15, "detections": []}
+{"timestamp_s": 18.25, "detections": []}
+{"timestamp_s": 18.35, "detections": []}
+{"timestamp_s": 18.45, "detections": []}
+{"timestamp_s": 18.55, "detections": []}
+{"timestamp_s": 18.65, "detections": []}
+{"timestamp_s": 18.75, "detections": []}
+{"timestamp_s": 18.85, "detections": []}
+{"timestamp_s": 18.95, "detections": []}
+{"timestamp_s": 19.05, "detections": []}
+{"timestamp_s": 19.15, "detections": []}
+{"timestamp_s": 19.25, "detections": []}
+{"timestamp_s": 19.35, "detections": []}
+{"timestamp_s": 19.45, "detections": []}
+{"timestamp_s": 19.55, "detections": []}
+{"timestamp_s": 19.65, "detections": []}
+{"timestamp_s": 19.75, "detections": []}
+{"timestamp_s": 19.85, "detections": []}
+{"timestamp_s": 19.95, "detections": []}
+{"timestamp_s": 20.05, "detections": []}
+{"timestamp_s": 20.15, "detections": []}
+{"timestamp_s": 20.25, "detections": []}
+{"timestamp_s": 20.35, "detections": []}
+{"timestamp_s": 20.45, "detections": []}
+{"timestamp_s": 20.55, "detections": []}
+{"timestamp_s": 20.65, "detections": []}
+{"timestamp_s": 20.75, "detections": []}
+{"timestamp_s": 20.85, "detections": []}
+{"timestamp_s": 20.95, "detections": []}
+{"timestamp_s": 21.05, "detections": []}
+{"timestamp_s": 21.15, "detections": []}
+{"timestamp_s": 21.25, "detections": []}
+{"timestamp_s": 21.35, "detections": []}
+{"timestamp_s": 21.45, "detections": []}
+{"timestamp_s": 21.55, "detections": []}
+{"timestamp_s": 21.65, "detections": []}
+{"timestamp_s": 21.75, "detections": []}
+{"timestamp_s": 21.85, "detections": []}
+{"timestamp_s": 21.95, "detections": []}
+{"timestamp_s": 22.05, "detections": []}
+{"timestamp_s": 22.15, "detections": []}
+{"timestamp_s": 22.25, "detections": []}
+{"timestamp_s": 22.35, "detections": []}
+{"timestamp_s": 22.45, "detections": []}
+{"timestamp_s": 22.55, "detections": []}
+{"timestamp_s": 22.65, "detections": []}
+{"timestamp_s": 22.75, "detections": []}
+{"timestamp_s": 22.85, "detections": []}
+{"timestamp_s": 22.95, "detections": []}
+{"timestamp_s": 23.05, "detections": []}
+{"timestamp_s": 23.15, "detections": []}
+{"timestamp_s": 23.25, "detections": []}
+{"timestamp_s": 23.35, "detections": []}
+{"timestamp_s": 23.45, "detections": []}
+{"timestamp_s": 23.55, "detections": []}
+{"timestamp_s": 23.65, "detections": []}
+{"timestamp_s": 23.75, "detections": []}
+{"timestamp_s": 23.85, "detections": []}
+{"timestamp_s": 23.95, "detections": []}
+{"timestamp_s": 24.05, "detections": []}
+{"timestamp_s": 24.15, "detections": []}
+{"timestamp_s": 24.25, "detections": []}
+{"timestamp_s": 24.35, "detections": []}
+{"timestamp_s": 24.45, "detections": []}
+{"timestamp_s": 24.55, "detections": []}
+{"timestamp_s": 24.65, "detections": []}
+{"timestamp_s": 24.75, "detections": []}
+{"timestamp_s": 24.85, "detections": []}
+{"timestamp_s": 24.95, "detections": []}
+{"timestamp_s": 25.05, "detections": []}
+{"timestamp_s": 25.15, "detections": []}
+{"timestamp_s": 25.25, "detections": []}
+{"timestamp_s": 25.35, "detections": []}
+{"timestamp_s": 25.45, "detections": []}
